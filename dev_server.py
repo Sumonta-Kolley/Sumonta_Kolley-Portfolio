@@ -1,5 +1,3 @@
-"""Local development server for the portfolio + /api/contact Python serverless route."""
-
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
 from pathlib import Path

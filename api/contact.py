@@ -166,4 +166,4 @@ class handler(BaseHTTPRequestHandler):
             self._send_json(500, {"success": False, "error": "Failed to send email. Check server terminal for details."})
             return
 
-        self._send_json(200, {"success": True, "message": "Message sent successfully!"})
+        self._send_json(200, {"success": True, "message": "Message sent successfully!😊"})

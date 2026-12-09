@@ -1,4 +1,4 @@
-/* ===== DATA: 47 CERTIFICATIONS =====
+/* 
  * Usage: C(title, issuer, date, category, featured, expiry, credentialId, verifyUrl, imagePath)
  * - Paste your official verification link as the 8th argument (verifyUrl)
  * - Paste your certificate screenshot path as the 9th argument (imagePath), or save it at certificates/<slug>.png
