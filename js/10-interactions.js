@@ -91,3 +91,81 @@ document.addEventListener('click',e=>{
 addEventListener('scroll',setActiveNav,{passive:true});
 addEventListener('resize',setActiveNav);
 setActiveNav();
+
+/* ===== background music (always starts from beginning on visit / refresh) ===== */
+(()=>{
+  const audio=$('#bg-audio'),btn=$('#music-btn');
+  if(!audio||!btn)return;
+  let userPaused=false,awaitingGesture=false,unlocking=false;
+  const setUI=playing=>{
+    btn.classList.toggle('playing',playing);
+    btn.setAttribute('aria-pressed',String(playing));
+    btn.setAttribute('aria-label',playing?'Pause background music':'Play background music');
+    btn.setAttribute('title',playing?'Pause music':'Play music');
+    btn.innerHTML=`<i data-lucide="${playing?'volume-2':'volume-x'}" width="18"></i>`;
+    icon();
+  };
+  const detachUnlock=()=>{
+    awaitingGesture=false;
+    unlocking=false;
+    removeEventListener('pointerdown',onFirstGesture,true);
+    removeEventListener('click',onFirstGesture,true);
+    removeEventListener('touchend',onFirstGesture,true);
+    removeEventListener('keydown',onFirstGesture,true);
+  };
+  const tryPlay=reset=>{
+    if(reset)try{audio.currentTime=0}catch(_){}
+    const p=audio.play();
+    if(p&&typeof p.then==='function'){
+      return p.then(()=>{
+        detachUnlock();
+        setUI(true);
+      }).catch(()=>{
+        unlocking=false;
+        setUI(false);
+        if(!userPaused&&!awaitingGesture){
+          awaitingGesture=true;
+          addEventListener('pointerdown',onFirstGesture,{capture:true,passive:true});
+          addEventListener('click',onFirstGesture,{capture:true,passive:true});
+          addEventListener('touchend',onFirstGesture,{capture:true,passive:true});
+          addEventListener('keydown',onFirstGesture,{capture:true,passive:true});
+        }
+      });
+    }
+    return Promise.resolve();
+  };
+  function onFirstGesture(e){
+    if(userPaused)return detachUnlock();
+    if(unlocking)return;
+    if(e.target&&e.target.closest&&e.target.closest('#music-btn'))return;
+    unlocking=true;
+    tryPlay(true);
+  }
+  btn.addEventListener('click',()=>{
+    detachUnlock();
+    if(audio.paused){
+      userPaused=false;
+      tryPlay(audio.currentTime===0);
+    }else{
+      userPaused=true;
+      audio.pause();
+      setUI(false);
+    }
+  });
+  audio.addEventListener('play',()=>setUI(true));
+  audio.addEventListener('pause',()=>setUI(false));
+  audio.volume=0.35;
+  setUI(true);
+  window.addEventListener('load',()=>{
+    if(userPaused)return;
+    setUI(true);
+    tryPlay(true);
+  });
+  addEventListener('pageshow',e=>{
+    if(e.persisted){
+      userPaused=false;
+      setUI(true);
+      tryPlay(true);
+    }
+  });
+})();

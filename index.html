@@ -27,9 +27,11 @@
         href="#contact">Contact</a>
     </div>
     <div style="display:flex;gap:8px;align-items:center">
+      <button class="ib playing" id="music-btn" aria-label="Pause background music" aria-pressed="true"
+        title="Pause music"><i data-lucide="volume-2" width="18"></i></button>
       <button class="ib" id="theme" aria-label="Toggle theme"><i data-lucide="sun-moon"></i></button>
       <!-- REPLACE: your resume at assets/Sumonta_Kolley_Resume.pdf -->
-       
+
       <a class="btn p rs" href="assets/Sumonta_Kolley_Resume.pdf" download style="padding:9px 18px"><i
           data-lucide="download" width="16"></i>Resume</a>
       <button class="ib" id="burger" aria-label="Menu" aria-expanded="false"><i data-lucide="menu"></i></button>
@@ -207,9 +209,10 @@
   <footer style="border-top:1px solid var(--bd);padding:28px 0">
     <div class="wrap" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center">
       <span class="mu mono" style="font-size:.8rem">© 2026 Sumonta Kolley</span>
-      <div class="mu" style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px;font-size:.88rem"><a href="#about">About</a><a
-          href="#skills">Skills</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a
-          href="#certificates">Certificates</a><a href="#contact">Contact</a></div>
+      <div class="mu" style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px;font-size:.88rem"><a
+          href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a
+          href="#achievements">Achievements</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+      </div>
       <a class="btn s" href="#home" style="padding:8px 16px">Back to Top ↑</a>
     </div>
   </footer>
@@ -218,6 +221,7 @@
     <div class="md" id="md"></div>
   </div>
   <div id="toast">Email copied to clipboard!</div>
+  <audio id="bg-audio" src="assets/bg-music.mp3" preload="auto" autoplay loop playsinline></audio>
 
   <script src="js/01-utils.js"></script>
   <script src="js/02-data-certifications.js"></script>

@@ -221,6 +221,11 @@ nav .links a.active{color:var(--btn-p-tx);background:var(--btn-p-bg)}
   transform:translateY(-3px) scale(1.1);
   box-shadow:0 8px 18px rgba(var(--node),.18);
 }
+#music-btn.playing{
+  border-color:var(--ac);
+  color:var(--ac);
+  box-shadow:0 0 0 3px rgba(var(--node),.14);
+}
 
 #drawer{
   position:fixed;
