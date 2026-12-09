@@ -1,5 +1,3 @@
-"""Vercel Python Serverless Function for handling portfolio contact form submissions."""
-
 from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler
 import json
