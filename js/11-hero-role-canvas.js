@@ -46,6 +46,7 @@ function makeParticle() {
 }
 
 function sz() {
+  const prevW = W;
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   W = cv.offsetWidth || window.innerWidth;
   H = cv.offsetHeight || window.innerHeight;
@@ -53,9 +54,12 @@ function sz() {
   cv.height = Math.floor(H * DPR);
   cx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
+  // Skip re-seeding particles when only mobile browser chrome height shifts vertically
+  if (P.length && Math.abs(W - prevW) < 40) return;
+
   const coarse = matchMedia('(pointer:coarse)').matches || W < 700;
   const areaCount = Math.round((W * H) / (coarse ? 13500 : 7800));
-  const count = Math.max(70, Math.min(240, areaCount));
+  const count = Math.max(coarse ? 32 : 70, Math.min(240, areaCount));
   P = Array.from({ length: count }, makeParticle);
 }
 

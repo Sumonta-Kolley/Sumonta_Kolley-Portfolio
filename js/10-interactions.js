@@ -3,7 +3,9 @@ function bindCards(){document.querySelectorAll('.card').forEach(c=>{if(c._b)retu
  if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.tilt').forEach(c=>{if(c._t)return;c._t=1;c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});c.addEventListener('mouseleave',()=>c.style.transform='')})}
 $('#theme').onclick=()=>{const d=document.documentElement,n=d.dataset.theme=='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('sk-theme-v2',n)}catch(e){}setNode()};
 try{const t=localStorage.getItem('sk-theme-v2');if(t)document.documentElement.dataset.theme=t}catch(e){}
-$('#burger').onclick=()=>$('#drawer').classList.toggle('on');$('#drawer').onclick=()=>$('#drawer').classList.remove('on');
+const setDrawer=open=>{$('#drawer').classList.toggle('on',open);$('#burger').setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':''};
+$('#burger').onclick=()=>setDrawer(!$('#drawer').classList.contains('on'));
+$('#drawer').onclick=e=>{if(e.target.closest('a')||e.target===e.currentTarget)setDrawer(false)};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)};
 $('#copy').onclick=()=>{const e='sumontakolley5@gmail.com';(navigator.clipboard?navigator.clipboard.writeText(e):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=e;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}t.remove()}).finally(()=>toast('Email copied to clipboard!'))};
 $('#form').addEventListener('submit',async e=>{
@@ -82,7 +84,7 @@ document.addEventListener('click',e=>{
   const target=$(id);
   if(!target)return;
   e.preventDefault();
-  $('#drawer').classList.remove('on');
+  setDrawer(false);
   if(id==='#home')window.scrollTo({top:0,behavior:'smooth'});
   else target.scrollIntoView({behavior:'smooth',block:'start'});
 });
