@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sumonta Kolley — AI & ML Builder • Cloud • Full-Stack</title>
+  <meta name="description"
+    content="Portfolio of Sumonta Kolley: Generative AI, cloud and full-stack projects, 47+ certifications, Google Cloud Arcade Legend Tier.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <nav>
+    <a href="#home" class="dsp" style="font-weight:700;font-size:1.15rem">S.K<span style="color:var(--ac)">⚡</span></a>
+    <div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a
+        href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#certificates">Certificates</a><a
+        href="#contact">Contact</a>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="ib" id="theme" aria-label="Toggle theme"><i data-lucide="sun-moon"></i></button>
+      <!-- REPLACE: drop your resume at assets/Sumonta_Kolley_Resume.pdf -->
+      <a class="btn p rs" href="assets/Sumonta_Kolley_Resume.pdf" download style="padding:9px 18px"><i
+          data-lucide="download" width="16"></i>Resume</a>
+      <button class="ib" id="burger" aria-label="Menu"><i data-lucide="menu"></i></button>
+    </div>
+  </nav>
+  <div id="drawer"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a
+      href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#certificates">Certificates</a><a
+      href="#contact">Contact</a><a href="assets/Sumonta_Kolley_Resume.pdf" download style="color:var(--ac)">Resume
+      ↓</a></div>
+
+  <section id="home">
+    <div class="wrap hero-g">
+      <div>
+        <span class="pulse"><i></i>Open to AI/ML, Cloud &amp; Full-Stack Roles</span>
+        <h1 style="margin:24px 0 16px">Hi, I'm <span>Sumonta Kolley</span></h1>
+        <div class="role" id="role"></div>
+        <p class="mu" style="max-width:560px;margin:14px 0 26px">B.Tech Computer Science graduate (MAKAUT) building
+          grounded Generative AI systems, secure full-stack web apps, and scalable cloud solutions with
+          <span class="lang-highlight">Python</span>, <span class="lang-highlight">Java</span>,
+          <span class="lang-highlight">JavaScript</span>, and <span class="lang-highlight">SQL</span>.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px">
+          <a class="btn p" href="#projects">Explore Projects <i data-lucide="arrow-right" width="16"></i></a>
+          <a class="btn s" href="#certificates">View Certifications</a>
+        </div>
+        <div style="display:flex;gap:10px" id="socials"></div>
+      </div>
+      <div class="ph portrait"><svg viewBox="0 0 360 360">
+          <defs>
+            <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7A1C2E" stop-opacity=".16" />
+              <stop offset="1" stop-color="#9E2A3B" stop-opacity=".08" />
+            </linearGradient>
+          </defs>
+          <rect width="360" height="360" fill="url(#pg)" />
+          <circle cx="180" cy="180" r="120" fill="none" stroke="#7A1C2E" stroke-opacity=".28" stroke-dasharray="6 8" />
+          <text x="180" y="212" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="100"
+            fill="#7A1C2E">SK</text>
+        </svg><img src="assets/profile.jpg" alt="Sumonta Kolley" onload="this.classList.add('ok')"
+          onerror="this.remove()"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow">// about &amp; impact</div>
+      <h2>Accuracy-first AI. Secure full-stack. Cloud-native craft.</h2>
+      <div class="bento">
+        <div class="card s12 rv">
+          <p class="mu">I’m a Computer Science and Engineering graduate (B.Tech, MAKAUT) based in Kolkata, India,
+            focused on building software that is both intelligent and dependable. My work sits at the intersection of
+            Generative AI, cloud architecture, and full-stack web development—from engineering guardrail-driven LLM
+            assistants with Gemini, Ollama, and LangChain to designing secure web applications and data pipelines using
+            <span class="lang-highlight">Python</span>, <span class="lang-highlight">Java</span>,
+            <span class="lang-highlight">JavaScript</span>, <span class="lang-highlight">HTML/CSS</span>, and
+            <span class="lang-highlight">SQL</span>.
+          </p>
+          <p class="mu" style="margin-top:12px">I care deeply about precision and consistency—whether that means
+            validating large datasets, adding human-in-the-loop safeguards so AI never fabricates answers, or sticking
+            with long-term goals. That mindset drove me through a full-year Google Cloud Arcade Legend Tier run and
+            47+ verified credentials across Google, Oracle, AWS, NVIDIA, IBM, and Neo4j. Today, I’m looking to bring
+            that energy to a team building impactful AI, cloud, or full-stack products.</p>
+          <p class="mono mu" style="margin-top:14px;font-size:.8rem">📍 Kolkata / Howrah, West Bengal, India (711105)
+          </p>
+        </div>
+        <div class="card s5 rv tight"><b class="dsp">Education</b>
+          <div class="tl">
+            <div><b>B.Tech CSE · Graduated • Class of 2026</b><br><span class="mu" style="font-size:.86rem">Techno
+                Bengal Institute of
+                Technology (MAKAUT), Kolkata · CGPA 6.58</span></div>
+            <div><b>Higher Secondary (12th) · 2020–2022</b><br><span class="mu" style="font-size:.86rem">Bantra MSPC
+                High School (WBCHSE), Kadamtala, Howrah · 69%</span></div>
+          </div>
+        </div>
+        <div class="card s3 rv tight"><b class="dsp">Languages</b>
+          <div style="margin-top:12px"><span class="chip lang-highlight">English (Working)</span><span
+              class="chip lang-highlight">Hindi (Native)</span><span class="chip lang-highlight">Bengali (Native)</span>
+          </div>
+        </div>
+        <div class="card s4 rv tight"><b class="dsp">Strengths</b>
+          <div style="margin-top:12px"><span class="chip">Time Management</span><span
+              class="chip">Problem-Solving</span><span class="chip">Guideline-Driven Precision</span><span
+              class="chip">Collaboration</span><span class="chip">Leadership</span><span
+              class="chip">Communication</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="eyebrow">// toolbox</div>
+      <h2>Tech Stack</h2>
+      <div class="mq">
+        <div id="m1"></div>
+      </div>
+      <div class="mq r">
+        <div id="m2"></div>
+      </div>
+      <div class="sk" id="sk"></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="eyebrow">// selected work</div>
+      <h2>Projects</h2>
+      <p class="mu">Click any project for the architecture, guardrails and stack.</p>
+      <div class="pills" id="pf"></div>
+      <div class="pgrid" id="pg2"></div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="wrap">
+      <div class="eyebrow">// milestones &amp; recognition</div>
+      <h2>Achievements</h2>
+      <!-- REPLACE: drop your 2 achievement images at assets/achievement-1.jpg & assets/achievement-2.jpg or edit ACHIEVEMENTS in js/04-data-content.js -->
+      <div class="card rv" style="padding:26px;margin-top:18px">
+        <div class="gal" id="gal"></div>
+      </div>
+      <div class="g2" style="margin-top:16px">
+        <div class="card rv"><b class="dsp">Google Developer Program</b>
+          <div style="margin-top:10px" id="gbad"></div>
+        </div>
+        <div class="card rv"><b class="dsp">Communities &amp; Hackathons</b>
+          <div style="margin-top:10px" id="gcom"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <div class="wrap">
+      <div class="eyebrow">// verified credentials</div>
+      <h2>Certificates</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+        <div class="pills" id="cf" style="margin:0"></div><input class="search" id="cs"
+          placeholder="Search: Oracle, IBM, Google, NVIDIA…" aria-label="Search certifications">
+      </div>
+      <div class="cgrid" id="cg" style="margin-top:22px"></div>
+      <div style="text-align:center;margin-top:22px"><button class="btn s" id="call">View all 47 certifications</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="eyebrow">// contact</div>
+      <h2>Let's build something reliable, intelligent, and scalable.</h2>
+      <div class="bento" style="margin-top:24px">
+        <div class="card s5 rv">
+          <p class="mu" style="margin-bottom:18px">Open to AI/ML, Data Operations, Cloud &amp; Full-Stack roles.</p>
+          <button class="btn p" id="copy"><i data-lucide="copy" width="16"></i>Copy Email</button>
+          <p style="margin:18px 0 6px">✉ <a href="mailto:sumontakolley5@gmail.com">sumontakolley5@gmail.com</a></p>
+          <p>☎ <a href="tel:+917439540117">+91 7439540117</a></p>
+          <div style="display:flex;gap:10px;margin-top:20px" id="socials2"></div>
+        </div>
+        <form class="card s7 rv" id="form" method="POST" action="/api/contact">
+          <input class="f" name="name" placeholder="Your name" required maxlength="120"><input class="f" type="email"
+            name="email" placeholder="Your email" required maxlength="160">
+          <textarea class="f" name="message" rows="4" placeholder="Tell me about your project or role…" required
+            maxlength="5000"></textarea>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <button class="btn p" id="send-btn" type="submit">Send Message <i data-lucide="send"
+                width="16"></i></button>
+            <span class="mu mono" id="form-status" role="status" aria-live="polite" style="font-size:.82rem"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid var(--bd);padding:28px 0">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center">
+      <span class="mu mono" style="font-size:.8rem">© 2026 Sumonta Kolley</span>
+      <div class="mu" style="display:flex;flex-wrap:wrap;gap:18px;font-size:.88rem"><a href="#about">About</a><a
+          href="#skills">Skills</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a
+          href="#certificates">Certificates</a><a href="#contact">Contact</a></div>
+      <a class="btn s" href="#home" style="padding:8px 16px">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <div class="ov" id="ov">
+    <div class="md" id="md"></div>
+  </div>
+  <div id="toast">Email copied to clipboard!</div>
+
+  <script src="js/01-utils.js"></script>
+  <script src="js/02-data-certifications.js"></script>
+  <script src="js/03-data-projects.js"></script>
+  <script src="js/04-data-content.js"></script>
+  <script src="js/05-helpers.js"></script>
+  <script src="js/06-modal.js"></script>
+  <script src="js/07-projects.js"></script>
+  <script src="js/08-certifications.js"></script>
+  <script src="js/09-static-render.js"></script>
+  <script src="js/10-interactions.js"></script>
+  <script src="js/11-hero-role-canvas.js"></script>
+  <script src="js/12-main.js"></script>
+</body>
+
+</html>

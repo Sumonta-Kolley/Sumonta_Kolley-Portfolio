@@ -1,0 +1,91 @@
+/* ===== interactions ===== */
+function bindCards(){document.querySelectorAll('.card').forEach(c=>{if(c._b)return;c._b=1;c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')})});
+ if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.tilt').forEach(c=>{if(c._t)return;c._t=1;c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});c.addEventListener('mouseleave',()=>c.style.transform='')})}
+$('#theme').onclick=()=>{const d=document.documentElement,n=d.dataset.theme=='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('sk-theme-v2',n)}catch(e){}setNode()};
+try{const t=localStorage.getItem('sk-theme-v2');if(t)document.documentElement.dataset.theme=t}catch(e){}
+$('#burger').onclick=()=>$('#drawer').classList.toggle('on');$('#drawer').onclick=()=>$('#drawer').classList.remove('on');
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)};
+$('#copy').onclick=()=>{const e='sumontakolley5@gmail.com';(navigator.clipboard?navigator.clipboard.writeText(e):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=e;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}t.remove()}).finally(()=>toast('Email copied to clipboard!'))};
+$('#form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target,btn=$('#send-btn'),status=$('#form-status');
+  const payload={
+    name:f.name.value.trim(),
+    email:f.email.value.trim(),
+    message:f.message.value.trim()
+  };
+  if(!payload.name||!payload.email||!payload.message){
+    status.textContent='Please fill out all fields.';
+    return toast('Please fill out all fields.');
+  }
+  if(location.protocol==='file:'){
+    const msg='Open via http://127.0.0.1:8000 (python dev_server.py) or Vercel to send via the form.';
+    status.textContent=msg;
+    return toast(msg);
+  }
+  const resetBtn=()=>{btn.innerHTML='Send Message <i data-lucide="send" width="16"></i>';icon()};
+  const showErr=err=>{status.textContent=err;resetBtn();toast(err)};
+  btn.disabled=true;
+  btn.innerHTML='Sending…';
+  status.textContent='Sending message…';
+  try{
+    const res=await fetch(f.action,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
+    let data={};
+    try{data=await res.json()}catch(_){}
+    if(res.ok&&data.success){
+      f.reset();
+      status.textContent='Sent! Thanks for reaching out.';
+      btn.innerHTML='Sent ✓';
+      toast(data.message||'Message sent!');
+      setTimeout(resetBtn,2200);
+    }else{
+      showErr(data.error||((res.status===404||res.status===405||res.status===501)?'Static server cannot run Python /api/contact. Run "python dev_server.py" or deploy to Vercel.':'Could not send message. Please email directly.'));
+    }
+  }catch(_){
+    showErr('Network error. Please try again or email directly.');
+  }finally{
+    btn.disabled=false;
+  }
+});
+
+/* ===== always start at top on load / refresh ===== */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);
+window.scrollTo(0,0);
+addEventListener('pageshow',()=>window.scrollTo(0,0));
+
+/* ===== smooth scroll & active-link scroll-spy ===== */
+const navLinks=[...document.querySelectorAll('nav .links a, #drawer a[href^="#"]')];
+const sections=[...document.querySelectorAll('section[id]')];
+function setActiveNav(){
+  const nearBottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-40;
+  let activeId='home';
+  if(nearBottom&&sections.length){
+    activeId=sections[sections.length-1].id;
+  }else{
+    const marker=window.scrollY+Math.max(120,window.innerHeight*0.32);
+    for(const sec of sections){
+      if(marker>=sec.offsetTop)activeId=sec.id;
+    }
+  }
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+activeId));
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a)return;
+  const id=a.getAttribute('href');
+  if(id.length<2)return;
+  const target=$(id);
+  if(!target)return;
+  e.preventDefault();
+  $('#drawer').classList.remove('on');
+  if(id==='#home')window.scrollTo({top:0,behavior:'smooth'});
+  else target.scrollIntoView({behavior:'smooth',block:'start'});
+});
+addEventListener('scroll',setActiveNav,{passive:true});
+addEventListener('resize',setActiveNav);
+setActiveNav();

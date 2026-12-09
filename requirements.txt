@@ -1,0 +1,3 @@
+# Core email, HTTP, SSL, and JSON handling use Python's standard library (smtplib, email, http.server, ssl, json).
+# Used for loading local .env configuration files:
+python-dotenv>=1.0.1
