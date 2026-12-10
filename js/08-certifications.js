@@ -2,8 +2,8 @@ let cf='feat',q='',cur=[];
 const cnt=k=>k=='feat'?CERTIFICATIONS.filter(c=>c.featured).length:k=='all'?CERTIFICATIONS.length:CERTIFICATIONS.filter(c=>c.category==k).length;
 function renderC(){$('#cf').innerHTML=CATS.map(([k,l])=>`<button class="pill ${k==cf&&!q?'on':''}" data-k="${k}">${l} (${cnt(k)})</button>`).join('');
  const t=q.toLowerCase();cur=CERTIFICATIONS.filter(c=>t?(c.title+' '+c.issuer+' '+c.date).toLowerCase().includes(t):cf=='feat'?c.featured:cf=='all'||c.category==cf);
- $('#cg').innerHTML=cur.length?cur.map((c,i)=>`<button class="card cc" onclick="openC(${i})"><span class="chip">${esc(c.issuer)}</span><h3 class="dsp">${esc(c.title)}</h3><span class="mono mu" style="font-size:.74rem">${c.date}${c.expiry?' → '+c.expiry:''}</span></button>`).join(''):'<p class="mu">No matches.</p>';
- bindCards();$('#call').style.display=cf=='all'||q?'none':''}
+ $('#cg').innerHTML=cur.length?cur.map((c,i)=>`<button class="card cc" data-reveal="${i%2===0?'left':'right'}" onclick="openC(${i})"><span class="chip">${esc(c.issuer)}</span><h3 class="dsp">${esc(c.title)}</h3><span class="mono mu" style="font-size:.74rem">${c.date}${c.expiry?' → '+c.expiry:''}</span></button>`).join(''):'<p class="mu">No matches.</p>';
+ bindCards();observeReveals($('#cg'));$('#call').style.display=cf=='all'||q?'none':''}
 $('#cf').addEventListener('click',e=>{const b=e.target.closest('.pill');if(b){cf=b.dataset.k;q='';$('#cs').value='';renderC()}});
 $('#cs').addEventListener('input',e=>{q=e.target.value.trim();renderC()});
 $('#call').addEventListener('click',()=>{cf='all';renderC()});

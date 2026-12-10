@@ -13,3 +13,30 @@ function viz(v){let s='';
  else if(v=='wave'){let d='M10 70',x=10;[1,0,1,0,1,0,1,0].forEach((u,i)=>{x+=i%2?30:50;d+=`V${u?30:70}h${i%2?30:50}`;});s=`<path d="${d}" fill="none" stroke="var(--ac)" stroke-width="2"/><path class="fl" d="M10 85H370" stroke="var(--ac2)"/><circle cx="350" cy="20" r="6" fill="#ef4444"/><circle cx="330" cy="20" r="6" fill="#F59E0B"/><circle cx="310" cy="20" r="6" fill="#10B981"/>`}
  else s=`<rect x="6" y="6" width="368" height="88" rx="8" fill="none" stroke="var(--bd)"/><text font-family="JetBrains Mono" font-size="10" fill="var(--ac2)"><tspan x="18" y="28">$ ./student_app</tspan><tspan x="18" y="46" fill="currentColor">1) Add  2) Search  3) Update  4) Delete</tspan><tspan x="18" y="64" fill="currentColor">&gt; saved to students.dat (binary)</tspan><tspan x="18" y="82" fill="var(--ac)">█</tspan></text>`;
  return `<svg viewBox="0 0 380 100">${s}</svg>`}
+
+/* ===== intersection-observer side-slide reveal ===== */
+let revealObserver=null;
+function observeReveals(root=document){
+  if(!root)return;
+  const els=[...root.querySelectorAll('[data-reveal]:not(.in)')];
+  if(!els.length)return;
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(reduced||!('IntersectionObserver'in window)){
+    els.forEach(el=>el.classList.add('in','reveal-done'));
+    return;
+  }
+  if(!revealObserver){
+    revealObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(!entry.isIntersecting)return;
+        const el=entry.target;
+        el.classList.add('in');
+        revealObserver.unobserve(el);
+        const finish=()=>el.classList.add('reveal-done');
+        el.addEventListener('animationend',finish,{once:true});
+        setTimeout(finish,900);
+      });
+    },{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+  }
+  els.forEach(el=>revealObserver.observe(el));
+}

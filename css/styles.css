@@ -56,7 +56,7 @@ body{
   z-index:0;
   pointer-events:none;
 }
-section,footer{position:relative;z-index:1}
+section,footer{position:relative;z-index:1;overflow-x:clip}
 h1,h2,h3,.dsp{
   font-family:'Plus Jakarta Sans','Inter',sans-serif;
   line-height:1.08;
@@ -72,6 +72,27 @@ h2{font-size:clamp(1.5rem,4.6vw,3rem);font-weight:700;margin:8px 0 12px}
   font:600 .76rem 'JetBrains Mono',monospace;
   letter-spacing:.14em;
   text-transform:uppercase;
+}
+.about-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 20px;
+  border-radius:999px;
+  font-size:clamp(.95rem,1.45vw,1.15rem);
+  font-weight:700;
+  letter-spacing:.16em;
+  color:var(--btn-p-tx);
+  background:linear-gradient(135deg,var(--ac),var(--ac2));
+  border:1px solid rgba(var(--node),.28);
+  box-shadow:0 8px 22px rgba(var(--node),.22);
+  margin-bottom:10px;
+}
+.about-heading span{
+  background:linear-gradient(135deg,var(--ac),var(--gold));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
 .mu{color:var(--mu)}
 a{color:inherit;text-decoration:none}
@@ -248,8 +269,33 @@ nav .links a.active{color:var(--btn-p-tx);background:var(--btn-p-bg)}
 #home{
   min-height:100svh;
   display:flex;
-  align-items:center;
+  flex-direction:column;
+  justify-content:center;
   padding-top:118px;
+  padding-bottom:34px;
+}
+.hero-scroll{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:34px;
+  align-self:center;
+  padding:8px 18px;
+  border-radius:999px;
+  border:1px solid var(--bd);
+  background:var(--card);
+  backdrop-filter:blur(8px);
+  color:var(--mu);
+  font-size:.78rem;
+  letter-spacing:.03em;
+  box-shadow:var(--shadow);
+  animation:heroFloat 2.4s ease-in-out infinite;
+  transition:color .2s,border-color .2s;
+}
+.hero-scroll:hover{color:var(--ac);border-color:rgba(var(--node),.32)}
+@keyframes heroFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(8px)}
 }
 .hero-g{
   display:grid;
@@ -260,11 +306,13 @@ nav .links a.active{color:var(--btn-p-tx);background:var(--btn-p-bg)}
 }
 .hero-g>*,.bento>*,.g2>*{min-width:0}
 @media(max-width:860px){
-  #home{min-height:auto;padding:96px 0 48px}
+  #home{min-height:auto;padding:96px 0 36px}
   .hero-g{grid-template-columns:1fr;gap:24px;text-align:center}
-  .portrait{order:-1;width:min(220px,56vw)}
+  .portrait-wrap{order:-1}
+  .portrait{width:min(220px,56vw)}
   .hero-g .mu{margin-inline:auto!important}
   .hero-actions,#socials{justify-content:center}
+  .hero-scroll{margin-top:26px}
 }
 
 h1{
@@ -390,8 +438,11 @@ h1 span{
 .fl{stroke-dasharray:4 4;animation:dash 1s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-16}}
 
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
-.gal .ph{aspect-ratio:4/3;cursor:zoom-in;border:1px solid var(--bd);background:var(--bg-soft)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:640px){.gal{grid-template-columns:1fr}}
+.gal .ach-card{margin:0;display:flex;flex-direction:column;cursor:zoom-in}
+.gal .ph{width:100%;aspect-ratio:4/3;flex-shrink:0;cursor:zoom-in;border:1px solid var(--bd);background:var(--bg-soft);transform:none}
+.gal .ach-card.reveal-done,.gal .ach-card.reveal-done:hover,.gal .ph:hover,.gal .ph img,.gal .ph:hover img,.gal-card:hover{transform:none!important}
 
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
 .cc{text-align:left;cursor:pointer;padding:18px}
@@ -564,4 +615,28 @@ input.f,textarea.f{
 @media(max-width:420px){
   h1 span{white-space:normal}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+html.js-reveal [data-reveal]{
+  opacity:0;
+}
+html.js-reveal [data-reveal="left"].in{
+  animation:slideInLeft .8s cubic-bezier(.16,1,.3,1) both;
+}
+html.js-reveal [data-reveal="right"].in{
+  animation:slideInRight .8s cubic-bezier(.16,1,.3,1) both;
+}
+html.js-reveal [data-reveal].reveal-done{
+  opacity:1;
+  animation:none;
+}
+@keyframes slideInLeft{
+  from{opacity:0;transform:translate3d(-48vw,0,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes slideInRight{
+  from{opacity:0;transform:translate3d(48vw,0,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  html.js-reveal [data-reveal]{opacity:1!important;transform:none!important}
+}

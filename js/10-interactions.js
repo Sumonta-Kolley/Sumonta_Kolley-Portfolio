@@ -71,7 +71,7 @@ function setActiveNav(){
   }else{
     const marker=window.scrollY+Math.max(120,window.innerHeight*0.32);
     for(const sec of sections){
-      if(marker>=sec.offsetTop)activeId=sec.id;
+      if(marker>=sec.offsetTop)activeId=sec.dataset.nav||sec.id;
     }
   }
   navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+activeId));
