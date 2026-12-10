@@ -60,10 +60,49 @@ if(location.hash&&history.replaceState)history.replaceState(null,'',location.pat
 window.scrollTo(0,0);
 addEventListener('pageshow',()=>window.scrollTo(0,0));
 
-/* ===== smooth scroll & active-link scroll-spy ===== */
+/* ===== smooth scroll & sliding pill active-link scroll-spy ===== */
+const navWrap=$('nav .links'),navPill=$('nav .links .nav-pill');
 const navLinks=[...document.querySelectorAll('nav .links a, #drawer a[href^="#"]')];
 const sections=[...document.querySelectorAll('section[id]')];
+let navLock=null;
+
+function moveNavPill(animate=true){
+  if(!navWrap||!navPill)return;
+  const activeLink=navWrap.querySelector('a.active');
+  if(!activeLink||activeLink.offsetWidth===0){
+    navPill.style.opacity='0';
+    return;
+  }
+  const x=activeLink.offsetLeft,y=activeLink.offsetTop-1.5;
+  const w=activeLink.offsetWidth,h=activeLink.offsetHeight;
+  if(!animate){
+    const prev=navPill.style.transition;
+    navPill.style.transition='none';
+    navPill.style.width=w+'px';
+    navPill.style.height=h+'px';
+    navPill.style.transform=`translate3d(${x}px,${y}px,0)`;
+    navPill.style.opacity='1';
+    void navPill.offsetWidth;
+    navPill.style.transition=prev;
+    return;
+  }
+  navPill.style.width=w+'px';
+  navPill.style.height=h+'px';
+  navPill.style.transform=`translate3d(${x}px,${y}px,0)`;
+  navPill.style.opacity='1';
+}
+
+function applyActiveNav(activeId,animate=true){
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+activeId));
+  moveNavPill(animate);
+}
+
 function setActiveNav(){
+  if(navLock&&Date.now()<navLock.until){
+    applyActiveNav(navLock.id,true);
+    return;
+  }
+  navLock=null;
   const nearBottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-40;
   let activeId='home';
   if(nearBottom&&sections.length){
@@ -74,8 +113,9 @@ function setActiveNav(){
       if(marker>=sec.offsetTop)activeId=sec.dataset.nav||sec.id;
     }
   }
-  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+activeId));
+  applyActiveNav(activeId,true);
 }
+
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
   if(!a)return;
@@ -85,11 +125,19 @@ document.addEventListener('click',e=>{
   if(!target)return;
   e.preventDefault();
   setDrawer(false);
+  const navId=target.dataset.nav||target.id;
+  navLock={id:navId,until:Date.now()+950};
+  applyActiveNav(navId,true);
   if(id==='#home')window.scrollTo({top:0,behavior:'smooth'});
   else target.scrollIntoView({behavior:'smooth',block:'start'});
 });
+addEventListener('scrollend',()=>{if(navLock){navLock=null;setActiveNav()}});
+addEventListener('wheel',()=>{navLock=null},{passive:true});
+addEventListener('touchstart',()=>{navLock=null},{passive:true});
 addEventListener('scroll',setActiveNav,{passive:true});
-addEventListener('resize',setActiveNav);
+addEventListener('resize',()=>moveNavPill(false));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>moveNavPill(false));
+applyActiveNav('home',false);
 setActiveNav();
 
 /* ===== background music (always starts from beginning on visit / refresh) ===== */
