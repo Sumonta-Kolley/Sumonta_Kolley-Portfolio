@@ -1,4 +1,4 @@
-/* ===== React interactive stacked certificate card deck ===== */
+/* ===== React Split-Screen Showcase for Certificates ===== */
 const HIGHLIGHT_BRANDS=['Google','LinkedIn Learning','IBM','AWS','Oracle','NVIDIA','Microsoft','Neo4j','Credly'];
 const normalizeBrand=issuer=>{
   if(!issuer)return'More Brands';
@@ -7,6 +7,42 @@ const normalizeBrand=issuer=>{
   if(issuer==='Amazon Web Services'||issuer==='AWS')return'AWS';
   return issuer;
 };
+
+const BRAND_COLORS={
+  'Google':'#4285F4',
+  'LinkedIn Learning':'#0A66C2',
+  'IBM':'#0F62FE',
+  'AWS':'#FF9900',
+  'Oracle':'#F80000',
+  'NVIDIA':'#76B900',
+  'Microsoft':'#00A4EF',
+  'Neo4j':'#018BFF',
+  'Credly':'#FF6B00'
+};
+const brandAccent=issuer=>BRAND_COLORS[normalizeBrand(issuer)]||'var(--ac)';
+
+function BrandMiniBadge({issuer}){
+  const h=React.createElement;
+  const brand=normalizeBrand(issuer);
+  const col=brandAccent(issuer);
+  let paths=null;
+  if(brand==='Google'&&typeof SKILL_ICONS!=='undefined')paths=SKILL_ICONS['Google Cloud (GCP)'];
+  else if(brand==='AWS'&&typeof SKILL_ICONS!=='undefined')paths=SKILL_ICONS['AWS'];
+  else if(brand==='Oracle'&&typeof SKILL_ICONS!=='undefined')paths=SKILL_ICONS['Oracle'];
+  else if(brand==='Neo4j'&&typeof SKILL_ICONS!=='undefined')paths=SKILL_ICONS['Neo4j'];
+
+  if(paths){
+    return h('span',{className:'cert-brand-ico',style:{'--brand-col':col},'aria-hidden':'true'},
+      h('svg',{className:'sk-ico',viewBox:'0 0 24 24',dangerouslySetInnerHTML:{__html:paths}})
+    );
+  }
+  const tag=brand==='LinkedIn Learning'?'in':brand==='IBM'?'IBM':brand==='NVIDIA'?'NV':brand==='Microsoft'?'MS':brand.slice(0,2).toUpperCase();
+  return h('span',{
+    className:'cert-brand-ico cert-brand-mono mono',
+    style:{'--brand-col':col,color:col},
+    'aria-hidden':'true'
+  },tag);
+}
 
 function buildBrandTabs(){
   const counts=new Map();
@@ -36,34 +72,14 @@ function buildBrandTabs(){
   return tabs;
 }
 
-const SLOTS_DESKTOP=[
-  {x:0,y:0,rot:0,scale:1,z:30,op:1},
-  {x:24,y:-18,rot:2.6,scale:.965,z:29,op:.97},
-  {x:-24,y:-34,rot:-3.1,scale:.93,z:28,op:.93},
-  {x:28,y:-48,rot:3.8,scale:.895,z:27,op:.86},
-  {x:-14,y:-62,rot:-2.1,scale:.86,z:26,op:.72}
-];
-const SLOTS_MOBILE=[
-  {x:0,y:0,rot:0,scale:1,z:30,op:1},
-  {x:10,y:-13,rot:1.8,scale:.965,z:29,op:.97},
-  {x:-10,y:-25,rot:-2.2,scale:.93,z:28,op:.93},
-  {x:12,y:-36,rot:2.6,scale:.895,z:27,op:.86},
-  {x:-6,y:-46,rot:-1.4,scale:.86,z:26,op:.72}
-];
-const slotFor=(depth,mobile)=>{
-  const list=mobile?SLOTS_MOBILE:SLOTS_DESKTOP;
-  return depth<list.length?list[depth]:{x:0,y:mobile?-50:-66,rot:0,scale:.84,z:4,op:0};
-};
+let activeCertList=CERTIFICATIONS;
 
-let activeCertList=CERTIFICATIONS,activeCertOrder=[];
-
-function openC(origIdx){
-  const list=activeCertList,order=activeCertOrder;
-  const c=list[origIdx];
+function openC(idx){
+  const list=activeCertList;
+  const c=list[idx];
   if(!c)return;
-  const pos=order.indexOf(origIdx);
-  const prevIdx=pos>=0?order[(pos-1+order.length)%order.length]:(origIdx-1+list.length)%list.length;
-  const nextIdx=pos>=0?order[(pos+1)%order.length]:(origIdx+1)%list.length;
+  const prevIdx=(idx-1+list.length)%list.length;
+  const nextIdx=(idx+1)%list.length;
   const imgSrc=c.imageUrl||c.imagePath||'';
   const verifyHref=c.verificationUrl||c.verifyUrl||LI_URL;
   const catPair=typeof CATS!=='undefined'?CATS.find(k=>k[0]===c.category):null;
@@ -77,7 +93,7 @@ function openC(origIdx){
     `<div class="md-actions">`+
       `<button type="button" class="btn s" onclick="openC(${prevIdx})" aria-label="Previous certificate"><i data-lucide="chevron-left" width="16"></i>Prev</button>`+
       `<button type="button" class="btn s" onclick="openC(${nextIdx})" aria-label="Next certificate">Next<i data-lucide="chevron-right" width="16"></i></button>`+
-      `<a class="btn p md-actions-end" href="${esc(verifyHref)}" target="_blank" rel="noopener">Official Verification Link ↗</a>`+
+      `<a class="btn p md-actions-end" href="${esc(verifyHref)}" target="_blank" rel="noopener noreferrer">Verify Credential ↗</a>`+
     `</div>`,
     k=>{
       if(k==='ArrowLeft')openC(prevIdx);
@@ -96,10 +112,10 @@ function CertImage({cert}){
 
   return h('div',{className:'ph'},
     h('div',{className:'ph-empty'},
-      h(LucideIcon,{name:'award',size:32}),
+      h(LucideIcon,{name:'award',size:34}),
       h('b',null,cert.title),
       h('span',{className:'mono',style:{fontSize:'.76rem'}},`${cert.issuer} · ${cert.date}`),
-      h('span',{className:'mono',style:{fontSize:'.72rem',opacity:.8}},`Add screenshot at ${src}`)
+      h('span',{className:'mono',style:{fontSize:'.72rem',opacity:.78}},`Add screenshot at ${src}`)
     ),
     status!=='error'&&src
       ?h('img',{
@@ -113,142 +129,68 @@ function CertImage({cert}){
   );
 }
 
-function CertificatesDeckSection(){
+function CertificatesShowcaseSection(){
   const h=React.createElement;
   const tabs=React.useMemo(buildBrandTabs,[]);
   const [activeBrand,setActiveBrand]=React.useState('all');
+  const [selectedIdx,setSelectedIdx]=React.useState(0);
+
   const cur=React.useMemo(()=>{
     const tab=tabs.find(t=>t.key===activeBrand)||tabs[0];
     return CERTIFICATIONS.filter(tab.match);
   },[tabs,activeBrand]);
 
-  const [order,setOrder]=React.useState(()=>cur.map((_,i)=>i));
-  const [frontStep,setFrontStep]=React.useState(0);
-  const [sendingIdx,setSendingIdx]=React.useState(null);
-  const [drag,setDrag]=React.useState(null);
-  const [isMobile,setIsMobile]=React.useState(()=>window.innerWidth<600);
-
   const rootRef=React.useRef(null);
-  const stageRef=React.useRef(null);
-  const dragRef=React.useRef(null);
-  const suppressClickRef=React.useRef(false);
-  const animTimerRef=React.useRef(null);
+  const listRef=React.useRef(null);
+  const rowRefs=React.useRef([]);
 
-  const selectBrand=key=>{
-    const tab=tabs.find(t=>t.key===key)||tabs[0];
-    const nextList=CERTIFICATIONS.filter(tab.match);
-    clearTimeout(animTimerRef.current);
-    dragRef.current=null;
-    setActiveBrand(key);
-    setOrder(nextList.map((_,i)=>i));
-    setFrontStep(0);
-    setSendingIdx(null);
-    setDrag(null);
-  };
+  const safeIdx=cur.length?Math.min(selectedIdx,cur.length-1):0;
+  const selectedCert=cur[safeIdx]||null;
 
   React.useEffect(()=>{
     activeCertList=cur;
-    activeCertOrder=order;
-  },[cur,order]);
+  },[cur]);
 
   React.useEffect(()=>{
-    const onResize=()=>{
-      const w=stageRef.current?stageRef.current.clientWidth:window.innerWidth;
-      setIsMobile(w<600);
-    };
-    onResize();
-    addEventListener('resize',onResize);
-    return()=>{
-      removeEventListener('resize',onResize);
-      clearTimeout(animTimerRef.current);
-    };
+    observeReveals(rootRef.current);
   },[]);
 
   React.useEffect(()=>{
     bindCards();
-    observeReveals(rootRef.current);
-  },[activeBrand]);
+  },[activeBrand,safeIdx]);
 
-  const sendTopToBack=React.useCallback(()=>{
-    if(order.length<=1)return;
-    clearTimeout(animTimerRef.current);
-    const movedIdx=order[0];
-    setSendingIdx(movedIdx);
-    setOrder(prev=>prev.length<=1?prev:[...prev.slice(1),prev[0]]);
-    setFrontStep(s=>(s+1)%order.length);
-    animTimerRef.current=setTimeout(()=>setSendingIdx(null),460);
-  },[order]);
-
-  const bringLastToFront=React.useCallback(()=>{
-    if(order.length<=1)return;
-    clearTimeout(animTimerRef.current);
-    setSendingIdx(null);
-    setOrder(prev=>prev.length<=1?prev:[prev[prev.length-1],...prev.slice(0,-1)]);
-    setFrontStep(s=>(s-1+order.length)%order.length);
-  },[order.length]);
-
-  const promoteToFront=React.useCallback(origIdx=>{
-    const pos=order.indexOf(origIdx);
-    if(pos<=0)return;
-    clearTimeout(animTimerRef.current);
-    setSendingIdx(null);
-    setOrder(prev=>{
-      const p=prev.indexOf(origIdx);
-      return p<=0?prev:[...prev.slice(p),...prev.slice(0,p)];
-    });
-    setFrontStep(s=>(s+pos)%order.length);
-  },[order]);
-
-  const onPointerDown=(e,origIdx)=>{
-    if(e.button&&e.button!==0)return;
-    if(order[0]!==origIdx){
-      promoteToFront(origIdx);
-      return;
-    }
-    clearTimeout(animTimerRef.current);
-    setSendingIdx(null);
-    const st={origIdx,id:e.pointerId,startX:e.clientX,startY:e.clientY,dx:0,dy:0,moved:false};
-    dragRef.current=st;
-    setDrag(st);
-    try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}
+  const selectBrand=key=>{
+    setActiveBrand(key);
+    setSelectedIdx(0);
+    if(listRef.current)listRef.current.scrollTop=0;
   };
 
-  const onPointerMove=e=>{
-    const st=dragRef.current;
-    if(!st||e.pointerId!==st.id)return;
-    const dx=e.clientX-st.startX,dy=e.clientY-st.startY;
-    const moved=st.moved||Math.hypot(dx,dy)>6;
-    const next={...st,dx,dy,moved};
-    dragRef.current=next;
-    if(moved)setDrag(next);
-  };
-
-  const endDrag=e=>{
-    const st=dragRef.current;
-    if(!st||e.pointerId!==st.id)return;
-    dragRef.current=null;
-    setDrag(null);
-    try{e.currentTarget.releasePointerCapture(st.id)}catch(_){}
-
-    if(!st.moved){
-      if(e.type==='pointerup')openC(st.origIdx);
-      return;
-    }
-    suppressClickRef.current=true;
-    setTimeout(()=>{suppressClickRef.current=false},90);
-
-    const w=stageRef.current?stageRef.current.clientWidth:600;
-    const threshold=w<540?72:95;
-    if(Math.hypot(st.dx,st.dy)>=threshold&&order.length>1){
-      sendTopToBack();
+  const stepSelection=delta=>{
+    if(cur.length<=1)return;
+    const next=(safeIdx+delta+cur.length)%cur.length;
+    setSelectedIdx(next);
+    const rowEl=rowRefs.current[next];
+    if(rowEl&&typeof rowEl.scrollIntoView==='function'){
+      rowEl.scrollIntoView({block:'nearest',behavior:'smooth'});
     }
   };
 
-  const dragDist=drag&&drag.moved?Math.hypot(drag.dx,drag.dy):0;
-  const dragProgress=Math.min(1,dragDist/105);
+  const onShowcaseKeyDown=e=>{
+    if(e.key==='ArrowDown'||e.key==='ArrowRight'){
+      e.preventDefault();
+      stepSelection(1);
+    }else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){
+      e.preventDefault();
+      stepSelection(-1);
+    }
+  };
 
-  return h('div',{ref:rootRef},
-    h('div',{className:'pills deck-tabs',id:'cf',role:'tablist','aria-label':'Filter certificates by brand','data-reveal':'left'},
+  const verifyUrl=selectedCert?(selectedCert.verificationUrl||selectedCert.verifyUrl||LI_URL):LI_URL;
+  const catPair=selectedCert&&typeof CATS!=='undefined'?CATS.find(k=>k[0]===selectedCert.category):null;
+  const eyebrowLabel=selectedCert?(catPair?`${catPair[1]}${selectedCert.featured?' · ★ Featured':''}`:selectedCert.issuer):'';
+
+  return h('div',{ref:rootRef,className:'cert-showcase-wrap',onKeyDown:onShowcaseKeyDown},
+    h('div',{className:'pills cert-brand-tabs',id:'cf',role:'tablist','aria-label':'Filter certificates by brand','data-reveal':'left'},
       tabs.map(t=>h('button',{
         key:t.key,
         type:'button',
@@ -261,113 +203,90 @@ function CertificatesDeckSection(){
         h('span',{className:'tab-cnt mono'},t.count)
       ))
     ),
-    h('div',{className:'deck-shell','data-reveal':'right'},
-      h('div',{className:'deck-stage',id:'cg',ref:stageRef,'aria-label':'Interactive certificate card stack'},
+    h('div',{className:'cert-split','data-reveal':'right'},
+      h('div',{
+        ref:listRef,
+        className:'card cert-list-panel',
+        role:'listbox',
+        'aria-label':'Certificates list'
+      },
         cur.length
-          ?cur.map((c,origIdx)=>{
-              const depth=order.indexOf(origIdx);
-              if(depth<0)return null;
-              const isTop=depth===0;
-              const isPeek=depth>0&&depth<5;
-              const isDragging=drag&&drag.moved&&drag.origIdx===origIdx;
-              const isSending=sendingIdx===origIdx;
-
-              let slot=slotFor(depth,isMobile);
-              let x=slot.x,y=slot.y,rot=slot.rot,scale=slot.scale,z=slot.z,op=slot.op;
-              if(isDragging){
-                x=drag.dx;y=drag.dy;
-                rot=Math.max(-18,Math.min(18,drag.dx*0.045));
-                scale=1.02;z=40;op=1;
-              }else if(depth===1&&drag&&drag.moved){
-                x=slot.x*(1-dragProgress);
-                y=slot.y*(1-dragProgress);
-                rot=slot.rot*(1-dragProgress);
-                scale=slot.scale+(1-slot.scale)*dragProgress;
-              }else if(isSending){
-                z=2;
-              }
-
-              const cls=[
-                'card','deck-card',
-                isTop?'is-top':'',
-                isPeek?'is-peek':'',
-                isDragging?'dragging no-anim':'',
-                isSending?'sending-back':''
-              ].filter(Boolean).join(' ');
-
-              return h('article',{
-                key:`${activeBrand}-${origIdx}`,
-                className:cls,
-                role:'button',
-                tabIndex:isTop?0:-1,
-                'aria-hidden':isTop?'false':'true',
-                'aria-label':`${c.title} by ${c.issuer}`,
-                style:{
-                  zIndex:z,
-                  opacity:op,
-                  pointerEvents:depth<5?'auto':'none',
-                  transform:`translate3d(${x}px,${y}px,0) rotate(${rot}deg) scale(${scale})`
-                },
-                onPointerDown:e=>onPointerDown(e,origIdx),
-                onPointerMove:isTop?onPointerMove:undefined,
-                onPointerUp:isTop?endDrag:undefined,
-                onPointerCancel:isTop?endDrag:undefined,
-                onClick:()=>{
-                  if(suppressClickRef.current||window.PointerEvent)return;
-                  if(order[0]===origIdx)openC(origIdx);
-                  else promoteToFront(origIdx);
-                },
-                onKeyDown:e=>{
-                  if(e.key==='Enter'||e.key===' '){
-                    e.preventDefault();
-                    if(order[0]===origIdx)openC(origIdx);
-                    else promoteToFront(origIdx);
-                  }else if(e.key==='ArrowRight'){
-                    e.preventDefault();sendTopToBack();
-                  }else if(e.key==='ArrowLeft'){
-                    e.preventDefault();bringLastToFront();
-                  }
-                }
+          ?cur.map((c,i)=>{
+              const isActive=i===safeIdx;
+              const col=brandAccent(c.issuer);
+              return h('button',{
+                key:`${activeBrand}-${c.title}`,
+                ref:el=>{rowRefs.current[i]=el},
+                type:'button',
+                role:'option',
+                'aria-selected':String(isActive),
+                className:`cert-row ${isActive?'active':''}`,
+                style:{'--brand-col':col},
+                onClick:()=>setSelectedIdx(i)
               },
-                h('div',{className:'deck-winbar'},
-                  h('span',{className:'desk-dots','aria-hidden':'true'},h('i'),h('i'),h('i')),
-                  h('span',{className:'deck-win-title'},c.title),
-                  h('span',{className:'chip deck-win-issuer'},c.issuer)
+                h(BrandMiniBadge,{issuer:c.issuer}),
+                h('div',{className:'cert-row-body'},
+                  h('span',{className:'cert-row-title'},c.title),
+                  h('span',{className:'cert-row-meta mono'},`${c.issuer} · ${c.date}`)
                 ),
-                h('div',{className:'deck-media'},h(CertImage,{cert:c})),
-                h('div',{className:'deck-card-foot'},
-                  h('span',{className:'mono mu',style:{fontSize:'.76rem'}},
-                    c.date+(c.expiry?` · Exp ${c.expiry}`:'')
-                  ),
-                  h('span',{className:'mono deck-expand-hint'},
-                    h(LucideIcon,{name:'maximize-2',size:13}),
-                    h('span',null,'Click to expand')
-                  )
-                )
+                h('span',{className:'cert-row-arrow mono','aria-hidden':'true'},'›')
               );
             })
-          :h('p',{className:'mu',style:{textAlign:'center',padding:'60px 20px'}},'No certificates found for this brand.')
+          :h('p',{className:'mu',style:{padding:'24px',textAlign:'center'}},'No certificates in this category.')
       ),
-      h('div',{className:'deck-bar'},
-        h('button',{
-          type:'button',
-          className:'btn s deck-nav',
-          id:'deck-prev',
-          disabled:cur.length<=1,
-          'aria-label':'Previous certificate',
-          onClick:bringLastToFront
-        },h(LucideIcon,{name:'arrow-left',size:16}),'Prev'),
-        h('span',{className:'deck-status mono',id:'deck-pos'},
-          cur.length?`${(frontStep%cur.length)+1} / ${cur.length} · Drag top card or click to expand`:'0 / 0'
-        ),
-        h('button',{
-          type:'button',
-          className:'btn s deck-nav',
-          id:'deck-next',
-          disabled:cur.length<=1,
-          'aria-label':'Next certificate',
-          onClick:sendTopToBack
-        },'Next',h(LucideIcon,{name:'arrow-right',size:16}))
+      h('div',{className:'cert-preview-panel'},
+        selectedCert
+          ?h('div',{key:`${activeBrand}-${selectedCert.title}`,className:'cert-preview-card'},
+              h('button',{
+                type:'button',
+                className:'cert-preview-stage',
+                onClick:()=>openC(safeIdx),
+                'aria-label':`Expand ${selectedCert.title} full-screen`
+              },
+                h(CertImage,{cert:selectedCert}),
+                h('span',{className:'cert-zoom-badge mono'},
+                  h(LucideIcon,{name:'maximize-2',size:13}),
+                  h('span',null,'Expand')
+                )
+              ),
+              h('div',{className:'cert-preview-foot'},
+                h('div',{className:'cert-preview-topmeta'},
+                  h('span',{className:'eyebrow'},eyebrowLabel),
+                  h('span',{className:'mono cert-counter'},`${safeIdx+1} / ${cur.length}`)
+                ),
+                h('h3',{className:'cert-preview-title'},selectedCert.title),
+                h('p',{className:'mu mono cert-preview-dates'},
+                  `${selectedCert.issuer} · Issued ${selectedCert.date}`+
+                  (selectedCert.expiry?` · Expires ${selectedCert.expiry}`:'')+
+                  (selectedCert.credentialId?` · ID ${selectedCert.credentialId}`:'')
+                ),
+                h('div',{className:'cert-preview-actions'},
+                  h('div',{className:'cert-prev-next'},
+                    h('button',{
+                      type:'button',
+                      className:'btn s cert-nav-btn',
+                      disabled:cur.length<=1,
+                      onClick:()=>stepSelection(-1),
+                      'aria-label':'Previous certificate'
+                    },h(LucideIcon,{name:'arrow-left',size:15}),'Prev'),
+                    h('button',{
+                      type:'button',
+                      className:'btn s cert-nav-btn',
+                      disabled:cur.length<=1,
+                      onClick:()=>stepSelection(1),
+                      'aria-label':'Next certificate'
+                    },'Next',h(LucideIcon,{name:'arrow-right',size:15}))
+                  ),
+                  h('a',{
+                    className:'btn p cert-verify-cta',
+                    href:verifyUrl,
+                    target:'_blank',
+                    rel:'noopener noreferrer'
+                  },'Verify Credential ↗')
+                )
+              )
+            )
+          :null
       )
     )
   );
@@ -378,5 +297,5 @@ function renderC(){
   const host=$('#certificates-root');
   if(!host||!window.React||!window.ReactDOM)return;
   if(!certsRoot)certsRoot=ReactDOM.createRoot(host);
-  ReactDOM.flushSync(()=>certsRoot.render(React.createElement(CertificatesDeckSection)));
+  ReactDOM.flushSync(()=>certsRoot.render(React.createElement(CertificatesShowcaseSection)));
 }
