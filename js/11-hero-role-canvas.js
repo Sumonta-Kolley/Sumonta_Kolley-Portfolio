@@ -14,8 +14,8 @@ const cv = $('#cv'), cx = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1, P = [], isDark = false, t = 0;
 let mx = -9999, my = -9999, prevMx = null, prevMy = null, mvx = 0, mvy = 0, mouseActive = false;
 
-const GOOGLE_LIGHT = ['#6D1627', '#8E2438', '#A83246', '#B5654B'];
-const GOOGLE_DARK = ['#FAF3EA', '#E899A6', '#D46A7E', '#E5C399'];
+const GOOGLE_LIGHT = ['#80202D', '#4A6B82', '#5F8575', '#C99342', '#3E7B7F', '#C46D5E'];
+const GOOGLE_DARK = ['#C86472', '#759BB5', '#82AD9B', '#DEB062', '#64A6AA', '#DF8E80'];
 
 function setNode() {
   isDark = document.documentElement.dataset.theme === 'dark';
@@ -40,8 +40,8 @@ function makeParticle() {
     baseVRot: (Math.random() - .5) * 0.012,
     mass: 0.75 + Math.random() * 0.7,
     phase: Math.random() * Math.PI * 2,
-    colIdx: Math.floor(Math.random() * 4),
-    alpha: 0.58 + Math.random() * 0.34
+    colIdx: Math.floor(Math.random() * GOOGLE_LIGHT.length),
+    alpha: 0.45 + Math.random() * 0.25
   };
 }
 

@@ -23,7 +23,7 @@
     <a href="#home" class="dsp" style="font-weight:700;font-size:1.15rem">S.K<span style="color:var(--ac)">⚡</span></a>
     <div class="links"><span class="nav-pill" aria-hidden="true"></span><a href="#home">Home</a><a
         href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a
-        href="#achievements">Achievements</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+        href="#certificates">Certificates</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
     </div>
     <div style="display:flex;gap:8px;align-items:center">
       <button class="ib playing" id="music-btn" aria-label="Pause background music" aria-pressed="true"
@@ -35,7 +35,7 @@
     </div>
   </nav>
   <div id="drawer"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a
-      href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#certificates">Certificates</a><a
+      href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#achievements">Achievements</a><a
       href="#contact">Contact</a><a href="assets/Sumonta_Kolley_Resume.pdf" download="Sumonta_Kolley_Resume.pdf"
       style="color:var(--ac)">Resume ↓</a></div>
 
@@ -57,20 +57,23 @@
         <div style="display:flex;gap:10px" id="socials"></div>
       </div>
       <div class="portrait-wrap" data-reveal="right">
-        <div class="ph portrait"><svg viewBox="0 0 360 360">
-            <defs>
-              <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#7A1C2E" stop-opacity=".16" />
-                <stop offset="1" stop-color="#9E2A3B" stop-opacity=".08" />
-              </linearGradient>
-            </defs>
-            <rect width="360" height="360" fill="url(#pg)" />
-            <circle cx="180" cy="180" r="120" fill="none" stroke="#7A1C2E" stroke-opacity=".28"
-              stroke-dasharray="6 8" />
-            <text x="180" y="212" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="100"
-              fill="#7A1C2E">SK</text>
-          </svg><img src="assets/profile.jpg" alt="Sumonta Kolley" onload="this.classList.add('ok')"
-            onerror="this.remove()"></div>
+        <div class="portrait-float">
+          <span class="portrait-ring" aria-hidden="true"></span>
+          <div class="ph portrait"><svg viewBox="0 0 360 360">
+              <defs>
+                <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7A1C2E" stop-opacity=".16" />
+                  <stop offset="1" stop-color="#9E2A3B" stop-opacity=".08" />
+                </linearGradient>
+              </defs>
+              <rect width="360" height="360" fill="url(#pg)" />
+              <circle cx="180" cy="180" r="120" fill="none" stroke="#7A1C2E" stroke-opacity=".28"
+                stroke-dasharray="6 8" />
+              <text x="180" y="212" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="100"
+                fill="#7A1C2E">SK</text>
+            </svg><img src="assets/profile.jpg" alt="Sumonta Kolley" onload="this.classList.add('ok')"
+              onerror="this.remove()"></div>
+        </div>
       </div>
     </div>
     <a class="hero-scroll mono" href="#about"><span>Scroll down to explore more</span><i data-lucide="chevrons-down"
@@ -144,50 +147,23 @@
       <div class="eyebrow" data-reveal="left">// selected work</div>
       <h2 data-reveal="right">Projects</h2>
       <p class="mu" data-reveal="left">Click any project for the architecture, guardrails and stack.</p>
-      <div class="pills" id="pf" data-reveal="right"></div>
-      <div class="pgrid" id="pg2"></div>
-    </div>
-  </section>
-
-  <section id="achievements">
-    <div class="wrap">
-      <div class="eyebrow" data-reveal="left">// milestones &amp; recognition</div>
-      <h2 data-reveal="right">Achievements</h2>
-      <!-- REPLACE: drop your 2 achievement images at assets/achievement-1.jpg & assets/achievement-2.jpg or edit ACHIEVEMENTS in js/04-data-content.js -->
-      <div class="card gal-card" style="margin-top:18px">
-        <div class="gal" id="gal"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="communities" data-nav="achievements">
-    <div class="wrap">
-      <div class="eyebrow" data-reveal="left">// ecosystem &amp; developer programs</div>
-      <h2 data-reveal="right">Programs &amp; Communities</h2>
-      <div class="g2" style="margin-top:18px">
-        <div class="card" data-reveal="left"><b class="dsp">Google Developer Program</b>
-          <div style="margin-top:10px" id="gbad"></div>
-        </div>
-        <div class="card" data-reveal="right"><b class="dsp">Communities &amp; Hackathons</b>
-          <div style="margin-top:10px" id="gcom"></div>
-        </div>
-      </div>
+      <div id="projects-root"></div>
     </div>
   </section>
 
   <section id="certificates">
     <div class="wrap">
-      <div class="eyebrow" data-reveal="left">// verified credentials</div>
-      <h2 data-reveal="right">Certificates</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"
-        data-reveal="left">
-        <div class="pills" id="cf" style="margin:0"></div><input class="search" id="cs"
-          placeholder="Search: Oracle, IBM, Google, NVIDIA…" aria-label="Search certifications">
-      </div>
-      <div class="cgrid" id="cg" style="margin-top:22px"></div>
-      <div style="text-align:center;margin-top:22px" data-reveal="right"><button class="btn s" id="call">View all 47
-          certifications</button>
-      </div>
+      <div class="eyebrow" data-reveal="left">CERTIFICATES</div>
+      <h2 data-reveal="right">Learning &amp; Recognition</h2>
+      <div id="certificates-root"></div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="wrap">
+      <div class="eyebrow" data-reveal="left">ACHIEVEMENTS &amp; COMMUNITY</div>
+      <h2 data-reveal="right">Communities, Events &amp; Arcade</h2>
+      <div id="achievements-folders"></div>
     </div>
   </section>
 
@@ -224,7 +200,7 @@
       <span class="mu mono" style="font-size:.8rem">© 2026 Sumonta Kolley</span>
       <div class="mu" style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px;font-size:.88rem"><a
           href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a
-          href="#achievements">Achievements</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+          href="#certificates">Certificates</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
       </div>
       <a class="btn s" href="#home" style="padding:8px 16px">Back to Top ↑</a>
     </div>
@@ -236,6 +212,8 @@
   <div id="toast">Email copied to clipboard!</div>
   <audio id="bg-audio" src="assets/bg-music.mp3" preload="auto" autoplay loop playsinline></audio>
 
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
   <script src="js/01-utils.js"></script>
   <script src="js/02-data-certifications.js"></script>
   <script src="js/03-data-projects.js"></script>
@@ -246,6 +224,7 @@
   <script src="js/07-projects.js"></script>
   <script src="js/08-certifications.js"></script>
   <script src="js/09-static-render.js"></script>
+  <script src="js/09b-achievements-folders.js"></script>
   <script src="js/10-interactions.js"></script>
   <script src="js/11-hero-role-canvas.js"></script>
   <script src="js/12-main.js"></script>
